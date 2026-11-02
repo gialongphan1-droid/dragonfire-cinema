@@ -1,10 +1,11 @@
-const express = require("express");
+const express = require('express');
 const router = express.Router();
+const paymentController = require('../controllers/paymentController');
+const { verifyToken } = require('../middlewares/authMiddleware');
 
-router.get("/test", (req, res) => {
-	res.json({
-		message: "Đường truyền API Thanh toán MoMo/VNPAY của ĐẠT hoạt động tốt!",
-	});
-});
+// Tất cả route đều cần xác thực
+router.post('/create', verifyToken, paymentController.createPayment);
+router.post('/execute', verifyToken, paymentController.executePayment);
+router.post('/update-status', verifyToken, paymentController.updatePaymentStatus);
 
 module.exports = router;
